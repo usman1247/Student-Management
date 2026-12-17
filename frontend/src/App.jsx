@@ -4,7 +4,7 @@ import StudentCard from "./components/StudentCard";
 import "./App.css";
 
 
-const API_URL="http://localhost:3000/api/students";
+const API_URL = "https://student-management-production-9d63e429.up.railway.app/api/students";
 
 
 function App(){
