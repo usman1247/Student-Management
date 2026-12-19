@@ -1,6 +1,18 @@
-function StudentCard({ student, onEdit, onDelete }) {
+function StudentCard({
+  student,
+  currentUser,
+  onEdit,
+  onDelete,
+}) {
+
+  const isOwner =
+    student.owner &&
+    currentUser &&
+    student.owner._id === currentUser.id;
+
   return (
     <div className="card">
+
       <h3>{student.name}</h3>
 
       <p>
@@ -15,13 +27,23 @@ function StudentCard({ student, onEdit, onDelete }) {
         <strong>Skills:</strong> {student.skills}
       </p>
 
-      <button onClick={() => onEdit(student)}>
-        Edit
-      </button>
+      <p>
+        <strong>Created By:</strong>{" "}
+        {student.owner?.name || "Unknown"}
+      </p>
 
-      <button onClick={() => onDelete(student._id)}>
-        Delete
-      </button>
+      {isOwner && (
+        <>
+          <button onClick={() => onEdit(student)}>
+            Edit
+          </button>
+
+          <button onClick={() => onDelete(student._id)}>
+            Delete
+          </button>
+        </>
+      )}
+
     </div>
   );
 }
