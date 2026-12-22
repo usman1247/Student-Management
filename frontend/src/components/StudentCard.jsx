@@ -5,10 +5,18 @@ function StudentCard({
   onDelete,
 }) {
 
+  let ownerId = "";
+
+  if (student.owner) {
+    ownerId =
+      typeof student.owner === "object"
+        ? student.owner._id
+        : student.owner.toString();
+  }
+
   const isOwner =
-    student.owner &&
     currentUser &&
-    student.owner._id === currentUser.id;
+    ownerId === currentUser.id;
 
   return (
     <div className="card">
@@ -29,7 +37,9 @@ function StudentCard({
 
       <p>
         <strong>Created By:</strong>{" "}
-        {student.owner?.name || "Unknown"}
+        {typeof student.owner === "object"
+          ? student.owner.name
+          : "User"}
       </p>
 
       {isOwner && (
