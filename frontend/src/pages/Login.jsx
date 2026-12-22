@@ -52,7 +52,7 @@ function Login() {
       // Success popup
       alert("Login Successful!");
 
-      navigate("/dashboard");
+      navigate("");
 
     } catch (err) {
       console.log(err);
