@@ -5,7 +5,8 @@ import Signup from "./pages/Signup";
 import Dashboard from "./pages/Dashboard";
 
 import "./App.css";
-
+const API_URL =
+  "https://student-management-production-9d63e429.up.railway.app/api/auth/";
 function App() {
   const token = localStorage.getItem("token");
 
