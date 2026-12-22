@@ -49,6 +49,9 @@ function Login() {
         data.token
       );
 
+      // Success popup
+      alert("Login Successful!");
+
       navigate("/dashboard");
 
     } catch (err) {
@@ -90,9 +93,7 @@ function Login() {
 
       </form>
 
-      <p>
-        Don't have an account?
-      </p>
+      <p>Don't have an account?</p>
 
       <Link to="/signup">
         Sign Up
