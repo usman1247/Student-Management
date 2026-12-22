@@ -27,11 +27,9 @@ function Login() {
     try {
       const res = await fetch(API_URL, {
         method: "POST",
-
         headers: {
           "Content-Type": "application/json",
         },
-
         body: JSON.stringify(form),
       });
 
@@ -44,6 +42,7 @@ function Login() {
 
       login(
         {
+          id: data.id,
           name: data.name,
           email: data.email,
         },
@@ -51,23 +50,27 @@ function Login() {
       );
 
       navigate("/dashboard");
+
     } catch (err) {
-      alert("Server Error");
       console.log(err);
+      alert("Server Error");
     }
   };
 
   return (
     <div className="auth-container">
-      <h1>Student Management</h1>
+
+      <h1>Student Management System</h1>
 
       <h2>Login</h2>
 
       <form onSubmit={handleSubmit}>
+
         <input
           type="email"
           name="email"
           placeholder="Email"
+          value={form.email}
           onChange={handleChange}
           required
         />
@@ -76,6 +79,7 @@ function Login() {
           type="password"
           name="password"
           placeholder="Password"
+          value={form.password}
           onChange={handleChange}
           required
         />
@@ -83,6 +87,7 @@ function Login() {
         <button type="submit">
           Login
         </button>
+
       </form>
 
       <p>
@@ -92,6 +97,7 @@ function Login() {
       <Link to="/signup">
         Sign Up
       </Link>
+
     </div>
   );
 }
