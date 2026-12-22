@@ -42,64 +42,84 @@ function StudentManagement() {
   }, []);
 
   const addStudent = async (student) => {
-    const res = await fetch(API_URL, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`,
-      },
-      body: JSON.stringify(student),
-    });
+    try {
+      const res = await fetch(API_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify(student),
+      });
 
-    const data = await res.json();
+      const data = await res.json();
 
-    setStudents([...students, data]);
+      setStudents([...students, data]);
+    } catch (err) {
+      console.log(err);
+    }
   };
 
   const deleteStudent = async (id) => {
-    await fetch(`${API_URL}/${id}`, {
-      method: "DELETE",
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    });
+    try {
+      await fetch(`${API_URL}/${id}`, {
+        method: "DELETE",
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
 
-    setStudents(students.filter((s) => s._id !== id));
+      setStudents(students.filter((s) => s._id !== id));
+    } catch (err) {
+      console.log(err);
+    }
   };
 
   const updateStudent = async (student) => {
-    const res = await fetch(`${API_URL}/${student._id}`, {
-      method: "PUT",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`,
-      },
-      body: JSON.stringify(student),
-    });
+    try {
+      const res = await fetch(`${API_URL}/${student._id}`, {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify(student),
+      });
 
-    const data = await res.json();
+      const data = await res.json();
 
-    setStudents(
-      students.map((s) => (s._id === data._id ? data : s))
-    );
+      setStudents(
+        students.map((s) =>
+          s._id === data._id ? data : s
+        )
+      );
 
-    setEditingStudent(null);
+      setEditingStudent(null);
+    } catch (err) {
+      console.log(err);
+    }
   };
 
   const logout = () => {
     localStorage.removeItem("token");
     localStorage.removeItem("user");
 
-    navigate("/login");
+    alert("Logged out successfully!");
+
+    window.location.href = "/login";
   };
 
   return (
     <div>
       <h1>Student Management System</h1>
 
-      {currentUser && <h3>Welcome {currentUser.name}</h3>}
+      {currentUser && (
+        <h3>Welcome {currentUser.name}</h3>
+      )}
 
-      <button onClick={logout}>Logout</button>
+      <button onClick={logout}>
+        Logout
+      </button>
 
       <StudentForm
         addStudent={addStudent}
@@ -147,7 +167,10 @@ function App() {
         }
       />
 
-      <Route path="/signup" element={<Signup />} />
+      <Route
+        path="/signup"
+        element={<Signup />}
+      />
 
       <Route
         path="/dashboard"
@@ -160,7 +183,10 @@ function App() {
         }
       />
 
-      <Route path="*" element={<Navigate to="/" replace />} />
+      <Route
+        path="*"
+        element={<Navigate to="/" replace />}
+      />
     </Routes>
   );
 }
